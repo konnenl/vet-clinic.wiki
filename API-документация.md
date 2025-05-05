@@ -2,7 +2,7 @@
 
 ## Sign Up  
 `POST /auth/signup`  
-### Request body:
+Request body:
 ```json
 {
   "name": "Анна",
@@ -11,14 +11,14 @@
   "password": "securePassword123"
 }
 ```
-### Успешно:  
+Успешно:  
 201 Created  
 ```json
 {
   "id": 1
 }
 ```
-### Возможные ошибки:  
+Возможные ошибки:  
 400 Bad Request - неверный формат запроса, пример ответа
 ```json
 {
@@ -44,21 +44,21 @@
   
 ## Sign In  
 `POST /auth/signin`   
-### Request Body:
+Request Body:
 ```json
 {
   "email": "user@example.com",
   "password": "securePassword123"
 }
 ```
-### Успешно:
+Успешно:
 200 OK  
 ```json
 {
   "id": 1
 }
 ```
-### Возможные ошибки:
+Возможные ошибки:
 400 Bad Request - неверный формат запроса, пример ответа
 ```json
 {
@@ -83,14 +83,14 @@
   
 ## Logout  
 `POST /auth/logout`  
-### Успешно:
+Успешно:
 200 OK
 ```json
 {
   "message": "Successfully logged out"
 }
 ```
-### Возможные ошибки:
+Возможные ошибки:
 401 Unauthorized
 ```json
 {
@@ -104,7 +104,7 @@
 
 ## Get Profile  
 `GET /profile`  
-### Успешно:
+Успешно:
 200 OK
 ```json
 {
@@ -115,7 +115,7 @@
   "patronymic": "Ивановна"
 }
 ```
-### Возможные ошибки:
+Возможные ошибки:
 401 Unauthorized
 ```json
 {
@@ -137,7 +137,7 @@
 
 ## Update User
 `PUT /profile/user`  
-### Request Body:
+Request Body:
 ```json
 {
   "name": "Анна",
@@ -147,14 +147,14 @@
   "phone_number": "+79876543210"
 }
 ```
-### Успешно:  
+Успешно:  
 200 OK
 ```json
 {
     "message": "User updated successfully",
 }
 ```
-### Возможные ошибки:
+Возможные ошибки:
 401 Unauthorized
 ```json
 {
@@ -186,14 +186,14 @@
 
 ## Deactivate Account  
 `DELETE /profile`  
-### Успешно:
+Успешно:
 200 OK
 ```json
 {
   "message": "User deactivated successfully"
 }
 ```
-### Возможные ошибки:
+Возможные ошибки:
 401 Unauthorized
 ```json
 {
