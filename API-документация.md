@@ -1,7 +1,7 @@
 # Авторизация
 
 ## Sign Up  
-`POST /auth/signup`  
+`POST /auth/signup`
 Request body:
 ```json
 {
@@ -82,7 +82,8 @@ Request Body:
 ```
   
 ## Logout  
-`POST /auth/logout`  
+`POST /auth/logout`    
+Auth Required  
 Успешно:
 200 OK
 ```json
@@ -103,7 +104,8 @@ Request Body:
 # Профиль пользователя
 
 ## Get Profile  
-`GET /profile`  
+`GET /profile`    
+Auth Required  
 Успешно:
 200 OK
 ```json
@@ -136,7 +138,8 @@ Request Body:
 ```
 
 ## Update User
-`PUT /profile/user`  
+`PUT /profile/user`    
+Auth Required  
 Request Body:
 ```json
 {
@@ -154,7 +157,7 @@ Request Body:
     "message": "User updated successfully",
 }
 ```
-Возможные ошибки:
+Возможные ошибки:  
 401 Unauthorized
 ```json
 {
@@ -185,7 +188,8 @@ Request Body:
 ```
 
 ## Deactivate Account  
-`DELETE /profile`  
+`DELETE /profile`    
+Auth Required  
 Успешно:
 200 OK
 ```json
@@ -208,9 +212,9 @@ Request Body:
 ```
 
 # Главные страницы
-`GET /main/services`
-Успешно:
-200 OK
+`GET /main/services`  
+Успешно:  
+200 OK  
 ```json
 {
   "services": [
