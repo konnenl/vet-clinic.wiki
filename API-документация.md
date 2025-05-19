@@ -206,3 +206,39 @@ Request Body:
   "error": "Internal server error"
 }
 ```
+
+# Главные страницы
+`GET /main/services`
+Успешно:
+200 OK
+```json
+{
+  "services": [
+        {
+            "name": "Стоматология",
+            "services": [
+                {
+                    "id": 1,
+                    "name": "Чистка зубов",
+                    "price": 700
+                },
+                {
+                    "id": 2,
+                    "name": "Удаление зуба",
+                    "price": 1000
+                }
+            ]
+        },
+        {
+            "name": "Хирургия",
+            "services": [
+                {
+                    "id": 3,
+                    "name": "Операция на лапу",
+                    "price": 3000
+                }
+            ]
+        }
+    ]
+}
+```
