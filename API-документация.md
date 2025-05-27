@@ -16,7 +16,7 @@ Request body:
 ```json
 {
   "id": 1,
-  "token": JWT_TOKEN
+  "token": "JWT_TOKEN"
 }
 ```
 Возможные ошибки:  
@@ -57,7 +57,7 @@ Request Body:
 ```json
 {
   "id": 1,
-  "token": JWT_TOKEN
+  "token": "JWT_TOKEN"
 }
 ```
 Возможные ошибки:
