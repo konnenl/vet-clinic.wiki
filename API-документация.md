@@ -15,7 +15,8 @@ Request body:
 201 Created  
 ```json
 {
-  "id": 1
+  "id": 1,
+  "token": JWT_TOKEN
 }
 ```
 Возможные ошибки:  
@@ -55,7 +56,8 @@ Request Body:
 200 OK  
 ```json
 {
-  "id": 1
+  "id": 1,
+  "token": JWT_TOKEN
 }
 ```
 Возможные ошибки:
@@ -83,7 +85,7 @@ Request Body:
   
 ## Logout  
 `POST /auth/logout`    
-Auth Required  
+Required header: "Authorization: Bearer $JWT_TOKEN"  
 Успешно:
 200 OK
 ```json
@@ -104,8 +106,8 @@ Auth Required
 # Профиль пользователя
 
 ## Get Profile  
-`GET /profile`    
-Auth Required  
+`GET /profile`   
+Required header: "Authorization: Bearer $JWT_TOKEN"  
 Успешно:
 200 OK
 ```json
@@ -139,7 +141,7 @@ Auth Required
 
 ## Update User
 `PUT /profile/user`    
-Auth Required  
+Required header: "Authorization: Bearer $JWT_TOKEN"  
 Request Body:
 ```json
 {
@@ -189,7 +191,7 @@ Request Body:
 
 ## Deactivate Account  
 `DELETE /profile`    
-Auth Required  
+Required header: "Authorization: Bearer $JWT_TOKEN"  
 Успешно:
 200 OK
 ```json
