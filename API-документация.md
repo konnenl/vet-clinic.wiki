@@ -116,7 +116,22 @@ Required header: "Authorization: Bearer $JWT_TOKEN"
   "phone_number": "+71234567890",
   "name": "Анна",
   "surname": "Иванова",
-  "patronymic": "Ивановна"
+  "patronymic": "Ивановна",
+  "address": "",
+  "pets": [
+        {
+            "id": 2,
+            "name": "Хати",
+            "gender": "м",
+            "type_id": 0,
+            "type": "",
+            "breed_id": 1,
+            "breed": "",
+            "registration_date": "2025-05-19",
+            "color": "black",
+            "weight": 5
+        }
+    ]
 }
 ```
 Возможные ошибки:
@@ -149,7 +164,8 @@ Request Body:
   "surname": "Иванова",
   "patronymic": "Сергеевна",
   "email": "new@example.com",
-  "phone_number": "+79876543210"
+  "phone_number": "+79876543210".
+  "address": "ул. Мира 23"
 }
 ```
 Успешно:  
@@ -212,6 +228,11 @@ Required header: "Authorization: Bearer $JWT_TOKEN"
   "error": "Internal server error"
 }
 ```
+
+## Update pet
+`PUT /pet/:petID`
+Required header: "Authorization: Bearer $JWT_TOKEN"  
+
 
 # Главные страницы
 `GET /main/services`  
