@@ -229,10 +229,113 @@ Required header: "Authorization: Bearer $JWT_TOKEN"
 }
 ```
 
-## Update pet
-`PUT /pet/:petID`
+## Create pet
+`POST /profile/pet`
 Required header: "Authorization: Bearer $JWT_TOKEN"  
+Request body
+```json
+{
+    "name": "Хати",
+    "gender": "м",
+    "breed_id": 1,
+    "color": "brown",
+    "weight": 5
+}
+```
+Успешно:    
+201 OK    
+```json
+{
+    "id": id,
+}
+```
+Возможные ошибки:  
+400 Bad Request  
+```json
+{
+    "error": "Bad request",
+}
+```
+или
+```json
+{
+  "error": "Validation failed",
+  "fields": {
+    "email": "must be a valid email address",
+    "password": "min lenght is 8"
+  }
+```
+401 Unauthorized
+```json
+{
+  "error": "Unauthorized"
+}
+```
+500 Internal Server Error
+```json
+{
+  "error": "Internal server error"
+}
+```
 
+`GET /profile/pet`
+Успешно:  
+200 OK  
+```json
+{
+    "types": [
+        {
+            "name": "Собака",
+            "breeds": [
+                {
+                    "ID": 1,
+                    "name": "Овчарка"
+                },
+                {
+                    "ID": 2,
+                    "name": "Такса"
+                }
+            ]
+        }
+    ]
+}
+```
+Возможные ошибки:  
+500 Internal Server Error  
+```json
+{
+  "error": "Internal server error"
+}
+```
+
+## Update pet
+`PUT /profile/pet/petID`    
+Required header: "Authorization: Bearer $JWT_TOKEN"  
+Request Body:
+```json
+{
+    "name": "Хати",
+    "gender": "м",
+    "breed_id": 1,
+    "color": "brown",
+    "weight": 5
+}
+```
+Успешно:
+200 OK
+```json
+{
+    "message": "Pet updated successfully",
+    "pet_id":  1,
+}
+```
+Возможные ошибки:   
+
+## Deactivate pet
+`DELETE /pet/:petID`
+Успешно:  
+200 OK  
+Возможные ошибки:  
 
 # Главные страницы
 `GET /main/services`  
