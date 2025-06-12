@@ -164,7 +164,7 @@ Request Body:
   "surname": "Иванова",
   "patronymic": "Сергеевна",
   "email": "new@example.com",
-  "phone_number": "+79876543210".
+  "phone_number": "+79876543210",
   "address": "ул. Мира 23"
 }
 ```
@@ -246,7 +246,7 @@ Request body
 201 OK    
 ```json
 {
-    "id": id,
+    "id": 1
 }
 ```
 Возможные ошибки:  
@@ -370,5 +370,93 @@ Request Body:
             ]
         }
     ]
+}
+```
+
+# Визиты
+
+## Create Visit  
+`POST /visit`    
+Required header: "Authorization: Bearer $JWT_TOKEN"  
+Request Body:  
+```json  
+{
+  "pet_id": 1,
+  "datetime": "2025-06-15T14:30:00Z",
+  "type": "Осмотр",
+  "services": [
+    {"id": 1},
+    {"id": 2}
+  ]
+}
+```
+Успешно:  
+200 OK  
+```json
+{
+  "message": "Visit created successfully",
+  "visit_id": 5
+}
+```  
+Возможные ошибки:  
+400 Bad Request  
+
+```json
+{
+  "error": "Bad request"
+}
+```
+401 Unauthorized  
+```json
+{
+  "error": "Unauthorized"
+}
+```
+500 Internal Server Error  
+```json
+{
+  "error": "Internal server error"
+}
+```
+
+## Get All Visits
+`GET /visit`  
+Required header: "Authorization: Bearer $JWT_TOKEN"  
+Успешно:   
+200 OK  
+```json
+{
+  "visits": [
+    {
+      "pet_id": 1,
+      "name": "Хати",
+      "visits": [
+        {
+          "visit_id": 5,
+          "datetime": "2025-06-15T14:30:00Z",
+          "status": "Запланировано",
+          "type": "Осмотр",
+          "cost": 0,
+          "services": [
+            {"id": 1, "name": "Чистка зубов", "price": 700},
+            {"id": 2, "name": "Удаление зуба", "price": 1000}
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+Возможные ошибки:  
+401 Unauthorized  
+```json
+{
+  "error": "Unauthorized"
+}
+```
+500 Internal Server Error  
+```json
+{
+  "error": "Internal server error"
 }
 ```
